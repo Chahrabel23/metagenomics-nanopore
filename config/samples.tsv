@@ -1,0 +1,4 @@
+sample	fastq	group
+S01	/path/to/S01.fastq.gz	control
+S02	/path/to/S02.fastq.gz	control
+S03	/path/to/S03.fastq.gz	treated

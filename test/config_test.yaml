@@ -1,0 +1,30 @@
+# Test configuration for the synthetic dataset from test/make_test_data.py.
+#
+#   python test/make_test_data.py --outdir test/data
+#   snakemake --configfile test/config_test.yaml --cores 4 --use-conda -n
+#
+# The database paths are empty placeholders so the DAG resolves in a dry run. A real
+# run needs real Kraken2, CheckM2 and GTDB-Tk databases.
+
+run_id: "TEST"
+samples: "test/data/samples_test.tsv"
+
+targets: ["profile", "assembly", "binning", "amr"]
+
+databases:
+  kraken2: "test/data/db/kraken2"
+  checkm2: "test/data/db/uniref100.KO.1.dmnd"
+  gtdbtk: "test/data/db/gtdbtk"
+  amrfinder: ""
+  host_genome: "test/data/host.fasta"
+
+params:
+  filtlong: "--min_length 500 --min_mean_q 7"
+  bracken_rank: "S"
+  bracken_read_length: 1000
+  bracken_threshold: 1
+  min_relative_abundance: 0.001
+  flye_mode: "--nano-raw"
+  medaka_model: "r941_min_sup_g507"
+  metabat_min_contig: 1500
+  amr_min_identity: 90

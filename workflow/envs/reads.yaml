@@ -1,0 +1,7 @@
+channels: [conda-forge, bioconda]
+dependencies:
+  - porechop=0.2
+  - filtlong=0.2
+  - nanoplot=1.43
+  - minimap2=2.28
+  - samtools=1.21

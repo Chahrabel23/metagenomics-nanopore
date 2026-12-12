@@ -1,0 +1,40 @@
+# metagenomics-nanopore
+#
+# Shotgun Nanopore metagenomics, from reads to taxonomic profiles and MAGs:
+#
+#   FASTQ ─► trimmed, host-depleted reads ─► Kraken2 / Bracken profile
+#                                         └─► metaFlye ─► MetaBAT2 ─► CheckM2 / GTDB-Tk
+#                                                                  └─► AMR in MAGs
+#
+# Read-based profiling and assembly-based binning answer different questions and
+# cost very different amounts, so `targets` in the config decides which run.
+#
+#   snakemake --use-conda --cores 16                                  # everything
+#   snakemake --use-conda --cores 16 --config targets='["profile"]'   # profiling only
+#
+# Author: Chahrazed Belhout
+
+import re
+
+from snakemake.utils import min_version
+
+min_version("8.0")
+
+configfile: "config/config.yaml"
+
+PIPELINE_VERSION = "0.1.0"
+
+
+include: "rules/common.smk"
+include: "rules/reads.smk"
+include: "rules/profile.smk"
+include: "rules/assembly.smk"
+include: "rules/binning.smk"
+include: "rules/amr.smk"
+include: "rules/versions.smk"
+include: "rules/report.smk"
+
+
+rule all:
+    input:
+        wanted(),

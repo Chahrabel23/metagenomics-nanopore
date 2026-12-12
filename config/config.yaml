@@ -1,0 +1,45 @@
+# metagenomics-nanopore: configuration template
+#
+#   snakemake --use-conda --cores 16 --configfile config/my_run.yaml
+
+run_id: "RUN001"
+
+# Tab-separated sample sheet: sample, fastq, group
+samples: "config/samples.tsv"
+
+# Which stages to run. Profiling is cheap and says what is there; binning is
+# expensive and gives genomes you can classify and screen.
+#   profile   Kraken2, Bracken, Krona, merged abundance tables
+#   assembly  metaFlye + Medaka
+#   binning   MetaBAT2, CheckM2, GTDB-Tk, MIMAG tiers
+#   amr       AMRFinderPlus on the recovered MAGs
+targets: ["profile", "assembly", "binning", "amr"]
+
+databases:
+  kraken2: "/path/to/kraken2_db"              # needed for profile
+  checkm2: "/path/to/CheckM2_database/uniref100.KO.1.dmnd"   # needed for binning
+  gtdbtk: "/path/to/gtdbtk_data"              # needed for binning
+  amrfinder: ""                               # optional; AMRFinderPlus ships its own
+  host_genome: ""                             # optional; set to deplete host reads
+
+params:
+  # reads
+  filtlong: "--min_length 1000 --min_mean_q 10"
+
+  # profiling
+  bracken_rank: "S"              # S species, G genus, F family
+  bracken_read_length: 1000      # must match a distribution file in the Kraken2 database
+  bracken_threshold: 10
+  min_relative_abundance: 0.001  # taxa below this in every sample are dropped from the
+                                 # relative table; the raw counts table keeps everything
+
+  # assembly
+  flye_mode: "--nano-hq"         # --nano-hq, --nano-raw or --pacbio-hifi
+  flye: ""
+  medaka_model: "r1041_e82_400bps_sup_v5.0.0"   # must match the basecaller
+
+  # binning
+  metabat_min_contig: 2500       # MetaBAT2's own minimum is 1500; 2500 gives cleaner bins
+
+  # AMR
+  amr_min_identity: 90

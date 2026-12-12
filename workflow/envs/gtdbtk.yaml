@@ -1,0 +1,5 @@
+# GTDB-Tk pulls in pplacer, FastANI and prodigal, and is version-locked to its
+# reference data release, so it gets an environment of its own.
+channels: [conda-forge, bioconda]
+dependencies:
+  - gtdbtk=2.4

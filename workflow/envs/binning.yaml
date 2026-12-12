@@ -1,0 +1,6 @@
+channels: [conda-forge, bioconda]
+dependencies:
+  - metabat2=2.17
+  - checkm2=1.0
+  - minimap2=2.28
+  - samtools=1.21

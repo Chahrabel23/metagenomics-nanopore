@@ -1,0 +1,27 @@
+name: workflow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  dryrun:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Snakemake needs Python >= 3.11.
+      - run: pip install "snakemake>=8"
+      - name: Build the synthetic community
+        run: python test/make_test_data.py --outdir test/data
+      - name: Create placeholder database paths
+        run: mkdir -p test/data/db/kraken2 test/data/db/gtdbtk && touch test/data/db/uniref100.KO.1.dmnd
+      - name: Lint
+        run: snakemake --configfile test/config_test.yaml --lint
+      - name: Resolve the full DAG
+        run: snakemake --configfile test/config_test.yaml --cores 2 -n
+      - name: Resolve profiling only
+        run: snakemake --configfile test/config_test.yaml --config targets='["profile"]' --cores 2 -n
